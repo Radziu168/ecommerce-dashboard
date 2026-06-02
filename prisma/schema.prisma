@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  slug      String    @unique
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id          Int       @id @default(autoincrement())
+  name        String
+  sku         String    @unique
+  price       Float
+  stock       Int       @default(0)
+  description String?
+  categoryId  Int
+  category    Category  @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model CompetitorProduct {
+  id           Int            @id @default(autoincrement())
+  name         String
+  url          String         @unique
+  source       String
+  priceHistory PriceHistory[]
+
+  @@map("competitor_products")
+}
+
+model PriceHistory {
+  id        Int               @id @default(autoincrement())
+  productId Int               @map("product_id")
+  price     Float
+  inStock   Int               @map("in_stock")
+  scrapedAt String            @map("scraped_at")
+  product   CompetitorProduct @relation(fields: [productId], references: [id])
+
+  @@map("price_history")
+}
+
+model PriceRecommendation {
+  id             Int    @id @default(autoincrement())
+  productId      Int    @map("product_id")
+  productName    String @map("product_name")
+  currentPrice   Float  @map("current_price")
+  action         String
+  suggestedPrice Float  @map("suggested_price")
+  confidence     String
+  reasoning      String
+  marketPosition String @map("market_position")
+  createdAt      String @map("created_at")
+  status         String @default("pending")
+
+  @@map("price_recommendations")
+}
