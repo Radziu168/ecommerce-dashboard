@@ -39,7 +39,7 @@ ecommerce-dashboard/
 ### Przepływ danych
 
 ```
-Python pipeline (ecommerce-automation)
+Python pipeline (Ecommerce-Pricescrapper-Automation)
         │
         ├── zapisuje → price_history.db
         │
@@ -123,7 +123,7 @@ Aplikacja dostępna na `http://localhost:3000`
 
 ## Synchronizacja danych z Pythona
 
-Po uruchomieniu `ecommerce-automation` pipeline, zsynchronizuj dane cenowe do bazy Next.js:
+Po uruchomieniu `Ecommerce-Pricescrapper-Automation` pipeline, zsynchronizuj dane cenowe do bazy Next.js:
 
 ```bash
 node scripts/sync_prices.js
@@ -135,14 +135,15 @@ Skrypt kopiuje tabele `competitor_products`, `price_history` i `price_recommenda
 
 ## Dostęp do paneli
 
-| URL | Opis | Dostęp |
-|-----|------|--------|
-| `http://localhost:3000` | Lista produktów | Publiczny |
+| URL                               | Opis                            | Dostęp           |
+| --------------------------------- | ------------------------------- | ---------------- |
+| `http://localhost:3000`           | Lista produktów                 | Publiczny        |
 | `http://localhost:3000/dashboard` | Dashboard cen + rekomendacje AI | Wymaga logowania |
-| `http://localhost:3000/admin` | Panel admina | Wymaga logowania |
-| `http://localhost:3000/login` | Logowanie | Publiczny |
+| `http://localhost:3000/admin`     | Panel admina                    | Wymaga logowania |
+| `http://localhost:3000/login`     | Logowanie                       | Publiczny        |
 
 **Dane logowania (development):**
+
 - Email: `admin@example.com`
 - Hasło: `admin123`
 
@@ -154,25 +155,26 @@ Skrypt kopiuje tabele `competitor_products`, `price_history` i `price_recommenda
 
 ### tRPC
 
-| Endpoint | Typ | Opis |
-|----------|-----|------|
-| `product.list` | query | Lista produktów z kategorią |
-| `product.byId` | query | Pojedynczy produkt |
-| `product.create` | mutation (protected) | Utwórz produkt |
-| `product.update` | mutation (protected) | Zaktualizuj produkt |
-| `product.delete` | mutation (protected) | Usuń produkt |
-| `price.recommendations` | query | Oczekujące rekomendacje cenowe |
-| `price.competitorHistory` | query | Historia cen konkurencji |
-| `price.updateRecommendationStatus` | mutation (protected) | Zmień status rekomendacji |
+| Endpoint                           | Typ                  | Opis                           |
+| ---------------------------------- | -------------------- | ------------------------------ |
+| `product.list`                     | query                | Lista produktów z kategorią    |
+| `product.byId`                     | query                | Pojedynczy produkt             |
+| `product.create`                   | mutation (protected) | Utwórz produkt                 |
+| `product.update`                   | mutation (protected) | Zaktualizuj produkt            |
+| `product.delete`                   | mutation (protected) | Usuń produkt                   |
+| `price.recommendations`            | query                | Oczekujące rekomendacje cenowe |
+| `price.competitorHistory`          | query                | Historia cen konkurencji       |
+| `price.updateRecommendationStatus` | mutation (protected) | Zmień status rekomendacji      |
 
 ### REST
 
-| Endpoint | Metoda | Opis |
-|----------|--------|------|
-| `/api/notify` | POST | Webhook od Pythona — triggeruje SSE |
-| `/api/stream` | GET | SSE stream dla real-time updates |
+| Endpoint      | Metoda | Opis                                |
+| ------------- | ------ | ----------------------------------- |
+| `/api/notify` | POST   | Webhook od Pythona — triggeruje SSE |
+| `/api/stream` | GET    | SSE stream dla real-time updates    |
 
 **Webhook przykład:**
+
 ```bash
 curl -X POST http://localhost:3000/api/notify \
   -H "Content-Type: application/json" \
@@ -184,17 +186,17 @@ curl -X POST http://localhost:3000/api/notify \
 
 ## Stack technologiczny
 
-| Technologia | Wersja | Zastosowanie |
-|-------------|--------|--------------|
-| Next.js | 15 | Framework (App Router) |
-| TypeScript | 5 | Typowanie end-to-end |
-| tRPC | 11 | Typowane API |
-| Prisma | 7 | ORM (better-sqlite3) |
-| NextAuth | v5 beta | Autentykacja |
-| Recharts | 2 | Wykresy |
-| TanStack Table | v8 | Tabele z sortowaniem |
-| Zod | 3 | Walidacja schematów |
-| Tailwind CSS | 3 | Styling |
+| Technologia    | Wersja  | Zastosowanie           |
+| -------------- | ------- | ---------------------- |
+| Next.js        | 15      | Framework (App Router) |
+| TypeScript     | 5       | Typowanie end-to-end   |
+| tRPC           | 11      | Typowane API           |
+| Prisma         | 7       | ORM (better-sqlite3)   |
+| NextAuth       | v5 beta | Autentykacja           |
+| Recharts       | 2       | Wykresy                |
+| TanStack Table | v8      | Tabele z sortowaniem   |
+| Zod            | 3       | Walidacja schematów    |
+| Tailwind CSS   | 3       | Styling                |
 
 ---
 
